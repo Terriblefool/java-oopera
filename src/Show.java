@@ -1,16 +1,20 @@
+import java.util.List;
 import java.util.ArrayList;
 
 public class Show {
     protected String title;
-    protected ArrayList<Actor> listOfActors;
+
+    protected List<Actor> listOfActors;
     protected Director director;
 
-    public Show(String title, Director director) {
+    protected int duration;
+
+    public Show(String title, Director director, int duration) {
         this.title = title;
         this.director = director;
+        this.duration = duration;
         this.listOfActors = new ArrayList<>();
     }
-
 
     public void printActors() {
         System.out.println("Режиссёр: " + director);
@@ -20,7 +24,6 @@ public class Show {
         }
     }
 
-
     public void addActor(Actor actor) {
         if (listOfActors.contains(actor)) {
             System.out.println("⚠️ Актёр " + actor.name + " " + actor.surname + " уже участвует в этом спектакле!");
@@ -28,7 +31,6 @@ public class Show {
             listOfActors.add(actor);
         }
     }
-
 
     public void replaceActor(Actor newActor, String surnameToReplace) {
         boolean isReplaced = false;

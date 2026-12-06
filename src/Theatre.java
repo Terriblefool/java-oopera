@@ -8,13 +8,13 @@ public class Theatre {
         Director dir1 = new Director("Сергей", "Сергеев", Gender.MALE, 15);
         Director dir2 = new Director("Ольга", "Ольгова", Gender.FEMALE, 8);
 
+        // 2. Создаём спектакли (добавлено время продолжительности, например 120, 180, 150 минут)
+        Show regularShow = new Show("Обычная пьеса", dir1, 120);
 
-        Show regularShow = new Show("Обычная пьеса", dir1);
-
-        Opera opera = new Opera("Травиата", dir2, "Джузеппе Верди",
+        Opera opera = new Opera("Травиата", dir2, 180, "Джузеппе Верди",
                 "История парижской куртизанки Виолетты Валери.", 40);
 
-        Ballet ballet = new Ballet("Лебединое озеро", dir1, "Пётр Чайковский",
+        Ballet ballet = new Ballet("Лебединое озеро", dir1, 150, "Пётр Чайковский",
                 "Принцесса Одетта превращена в лебедя злым колдуном.", "Мариус Петипа");
 
 
@@ -27,9 +27,7 @@ public class Theatre {
         ballet.addActor(actor1);
         ballet.addActor(actor3);
 
-
         regularShow.addActor(actor1);
-
 
         System.out.println("\n=== ОБЫЧНЫЙ СПЕКТАКЛЬ ===");
         regularShow.printActors();
@@ -38,15 +36,12 @@ public class Theatre {
         System.out.println("\n=== БАЛЕТ ===");
         ballet.printActors();
 
-
         System.out.println("\n--- Замена актёра ---");
         regularShow.replaceActor(actor3, "Петров");
         regularShow.printActors();
 
-
         System.out.println("\n--- Попытка замены несуществующего ---");
         opera.replaceActor(actor1, "Сидоров");
-
 
         System.out.println();
         opera.printLibretto();
